@@ -1,0 +1,61 @@
+{
+  "title": "Overview",
+  "subtitle": "Keys, client tokens, and recent Tavily usage",
+  "actions": {
+    "refresh": "Refresh",
+    "viewAll": "View all"
+  },
+  "kpi": {
+    "tavilyKeys": "Tavily keys",
+    "keysHint": "{{active}} active \u2022 {{unhealthy}} cooldown/invalid",
+    "clientTokens": "Client tokens",
+    "tokensHint": "{{active}} active \u2022 {{revoked}} revoked",
+    "usage": "Usage",
+    "usageHint": "Last 10 events"
+  },
+  "metrics": {
+    "realtime": "Real-time Metrics",
+    "subtitle": "Traffic, health, and cost snapshot",
+    "live": "Live",
+    "requestsPerMinute": "Requests / min",
+    "requestsPerHour": "Requests / hour",
+    "activeTokens": "Active Tokens",
+    "activeKeys": "Active Keys",
+    "unhealthyKeys": "Unhealthy Keys",
+    "tavilyCost": "Tavily Credits (30d)",
+    "braveCost": "Brave Est. Cost (30d)"
+  },
+  "recentUsage": {
+    "title": "Recent usage",
+    "subtitle": "Newest first"
+  },
+  "table": {
+    "time": "Time",
+    "tool": "Tool",
+    "outcome": "Outcome",
+    "query": "Query"
+  },
+  "empty": {
+    "noUsage": "No usage yet."
+  },
+  "onboarding": {
+    "title": "Getting started",
+    "subtitle": "Complete these three steps to start serving MCP requests.",
+    "dismiss": "Dismiss",
+    "step1": {
+      "title": "Add an API key",
+      "description": "Add your Tavily or Brave API key. The gateway uses it for every upstream search call.",
+      "action": "Add key"
+    },
+    "step2": {
+      "title": "Mint a client token",
+      "description": "Create a scoped token for your MCP client. Set expiry, allowed tools, and rate limit.",
+      "action": "Mint token"
+    },
+    "step3": {
+      "title": "Test a tool",
+      "description": "Use the Playground to fire a live MCP request with your token and confirm results.",
+      "action": "Open Playground"
+    }
+  }
+}

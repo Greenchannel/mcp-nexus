@@ -1,0 +1,191 @@
+/* ============================================================================
+   mcp-nexus Admin Console — Page-layout helpers + utility layer
+   ============================================================================
+   IMPORTANT: Design tokens live in styles/tokens.css.
+              Component classes live in styles/components.css.
+              Shell (appFrame, sidebar, top bar, mobileNav) live in
+              styles/pages/shell.css.
+              This file contains ONLY:
+                - Page-layout helpers (.overviewBentoRow, .grid2, etc.)
+                - Utility / typography helpers (.h1–.h3, .muted, .mono,
+                  .flex, .gap-*, .p-*, .mt-*, etc.)
+                - JSON viewer / code blocks
+                - Usage page specifics
+                - Token row states
+                - Tabs (page-level tab bar)
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   Page-layout helpers
+   -------------------------------------------------------------------------- */
+.overviewBentoRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-2);
+}
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+/* ----------------------------------------------------------------------------
+   Typography helpers
+   -------------------------------------------------------------------------- */
+.h1 { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--text-hi); }
+.h2 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--text-hi); }
+.h3 { font-family: var(--font-display); font-size: var(--text-lg); color: var(--text-hi); }
+.muted, .text-muted { color: var(--text-mid); }
+.mono { font-family: var(--font-mono); }
+.help {
+  font-size: var(--text-xs);
+  color: var(--text-low);
+  line-height: 1.5;
+}
+
+/* ----------------------------------------------------------------------------
+   Utility layer
+   -------------------------------------------------------------------------- */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-grow { flex: 1 1 auto; }
+.flex-wrap { flex-wrap: wrap; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.items-center { align-items: center; }
+.justify-end { justify-content: flex-end; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.capitalize { text-transform: capitalize; }
+.font-medium { font-weight: var(--fw-medium); }
+.font-bold { font-weight: var(--fw-bold); }
+.relative { position: relative; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.cursor-pointer { cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+.opacity-70 { opacity: 0.7; }
+.rounded-lg { border-radius: var(--radius-lg); }
+.h-3 { height: 12px; }
+.h-full { height: 100%; }
+.w-3 { width: 12px; }
+.w-full { width: 100%; }
+.compact { gap: var(--space-1); }
+.text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.textarea { /* extends the textarea element rules */ resize: vertical; }
+
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.p-0 { padding: 0; }
+.p-3 { padding: var(--space-2); }
+.p-4 { padding: var(--space-3); }
+.p-6 { padding: var(--space-4); }
+.px { padding-left: var(--space-2); padding-right: var(--space-2); }
+.mt-2 { margin-top: var(--space-1); }
+.mt-4 { margin-top: var(--space-2); }
+.mr-1 { margin-right: 6px; }
+.ml-2 { margin-left: var(--space-1); }
+
+.border { border: 1px solid var(--border); }
+.border-red-500 { border-color: var(--danger); }
+.bg-primary-light { background: var(--accent-soft); }
+.bg-surface-2 { background: var(--surface-2); }
+.bg-surface-hover { background: var(--surface-hover); }
+
+/* Status/intent icon helpers */
+.icon-check { color: var(--accent); }
+.icon-alert { color: var(--danger); }
+.icon-info { color: var(--cyan); }
+.icon-refresh { color: var(--text-mid); }
+.icon-search, .icon-trash { color: var(--text-low); }
+
+/* Tabular numerals everywhere numbers matter */
+.kpiValue, .metricValue, .creditsValue, .tabBadge, .badge, td, .pagination {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabs (page-level tab bar used by pages) */
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-low);
+  transition: all var(--t-fast);
+}
+.tab:hover { color: var(--text-hi); }
+.tab--active, .activeTab {
+  background: var(--surface-2);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.tabBadge {
+  font-size: var(--text-2xs);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  color: var(--text-mid);
+}
+.tab--active .tabBadge { background: var(--accent-soft); color: var(--accent); }
+
+/* JSON viewer / code blocks (playground + usage detail) */
+.parameters { display: flex; flex-direction: column; gap: var(--space-2); }
+.json-viewer, .json-viewer-mock {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--lh-loose);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  color: var(--text-mid);
+  overflow: auto;
+  max-height: 480px;
+  white-space: pre;
+  tab-size: 2;
+}
+.json-viewer .json-key { color: var(--cyan); }
+.json-viewer .json-string { color: var(--accent); }
+.json-viewer .json-number { color: var(--amber); }
+.json-viewer .json-boolean { color: oklch(0.7 0.16 320); }
+.json-viewer .json-null { color: var(--text-faint); }
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  overflow: auto;
+}
+
+/* Usage page layout */
+.usagePage { display: flex; flex-direction: column; gap: var(--space-4); }
+.usagePageCard { flex: 1; }
+.usageTableScroller { overflow-x: auto; }
+
+/* Revoked row muted styling */
+.tokenRow--revoked td {
+  color: var(--text-low);
+  opacity: 0.75;
+}
+
+/* ----------------------------------------------------------------------------
+   Responsive helpers (page-level; shell responsive is in shell.css)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .grid2, .grid-cols-2 { grid-template-columns: 1fr; }
+}

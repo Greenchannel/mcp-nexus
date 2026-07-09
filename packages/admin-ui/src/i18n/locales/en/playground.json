@@ -1,0 +1,30 @@
+{
+  "title": "Playground",
+  "description": "Test MCP tools directly. You will need a valid client token.",
+  "request": "Request",
+  "clientToken": "Client Token",
+  "clientTokenPlaceholder": "mcp_client_...",
+  "clientTokenDescription": "Create a token on the Tokens page.",
+  "tool": "Tool",
+  "toolDescription": "Select the MCP tool to execute.",
+  "toolParameters": "Parameters (JSON)",
+  "toolParametersInvalid": "Invalid JSON format.",
+  "execute": "Execute",
+  "executing": "Running…",
+  "response": "Response",
+  "noResponse": "Execute a tool to see the response here.",
+  "history": "Request History",
+  "noHistory": "No requests yet.",
+  "clearHistory": "Clear",
+  "clearHistoryConfirm": "Clear all request history?",
+  "loadParams": "Load",
+  "historyTable": {
+    "time": "Time",
+    "tool": "Tool",
+    "status": "Status",
+    "duration": "Duration",
+    "actions": "Actions"
+  },
+  "statusSuccess": "SUCCESS",
+  "statusError": "ERROR"
+}

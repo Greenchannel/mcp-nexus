@@ -1,0 +1,30 @@
+{
+  "title": "测试场",
+  "description": "直接测试 MCP 工具。您需要一个有效的客户端令牌。",
+  "request": "请求",
+  "clientToken": "客户端令牌",
+  "clientTokenPlaceholder": "mcp_client_...",
+  "clientTokenDescription": "在「令牌」页面上创建一个令牌。",
+  "tool": "工具",
+  "toolDescription": "选择要执行的 MCP 工具。",
+  "toolParameters": "参数 (JSON)",
+  "toolParametersInvalid": "无效的 JSON 格式。",
+  "execute": "执行",
+  "executing": "运行中…",
+  "response": "响应",
+  "noResponse": "执行工具后，响应将显示在此处。",
+  "history": "请求历史",
+  "noHistory": "尚无请求。",
+  "clearHistory": "清空",
+  "clearHistoryConfirm": "清空所有请求历史记录？",
+  "loadParams": "加载",
+  "historyTable": {
+    "time": "时间",
+    "tool": "工具",
+    "status": "状态",
+    "duration": "耗时",
+    "actions": "操作"
+  },
+  "statusSuccess": "成功",
+  "statusError": "错误"
+}
